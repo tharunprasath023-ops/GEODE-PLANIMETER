@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0830: GEODE PLANIMETER</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Crystalline Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="geode-glow glow-cyan"></div>
+    <div class="geode-glow glow-amethyst"></div>
+    <div class="geode-glow glow-emerald"></div>
+    <div class="crystal-shard shard-1"></div>
+    <div class="crystal-shard shard-2"></div>
+    <div class="crystal-shard shard-3"></div>
+    <div class="crystal-shard shard-4"></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="app-shell">
+
+    <!-- SCREEN: MAIN MENU -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-card glass-panel">
+        <div class="badge-tag">SECTOR G0830 // SUBTERRANEAN SURVEY</div>
+        <h1 class="game-title">
+          <span class="title-accent">GEODE</span> PLANIMETER
+        </h1>
+        <p class="game-subtitle">
+          Trace quartz boundaries. Enclose crystal veins. Balance the twin conduits. Evade resonant sweeps.
+        </p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span class="btn-icon">◆</span> Enter Caverns
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary">
+            <span class="btn-icon">❖</span> Select Cavern (5 Levels)
+          </button>
+          <button id="btn-instructions" class="btn btn-secondary">
+            <span class="btn-icon">◈</span> Field Manual
+          </button>
+          <button id="btn-settings" class="btn btn-secondary">
+            <span class="btn-icon">⚙</span> Calibration &amp; Audio
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <span id="menu-progress-summary">Total Stars: 0 / 15</span>
+          <span class="dot-sep">•</span>
+          <span>Mouse Drag or Keyboard Controls</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN: LEVEL SELECT -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-container glass-panel">
+        <div class="panel-header">
+          <div>
+            <div class="badge-tag">SURVEY SECTORS</div>
+            <h2>Select Geode Cavern</h2>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost">← Back</button>
+        </div>
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN: INSTRUCTIONS -->
+    <section id="screen-instructions" class="screen" aria-label="Instructions">
+      <div class="panel-container glass-panel instructions-panel">
+        <div class="panel-header">
+          <div>
+            <div class="badge-tag">OPERATOR BRIEFING</div>
+            <h2>Planimeter Field Manual</h2>
+          </div>
+          <button id="btn-instructions-back" class="btn btn-ghost">← Back</button>
+        </div>
+
+        <div class="manual-grid">
+          <div class="manual-card">
+            <h3>1. Trace &amp; Enclose</h3>
+            <p>
+              <strong>Mouse:</strong> Click and drag across adjacent grid cells to trace a planimeter boundary. Return to your starting cell, any captured territory, or the outer rim to close the loop. Right-click or press <kbd>Esc</kbd> to cancel a trace.
+            </p>
+            <p>
+              <strong>Keyboard:</strong> Move cursor with <kbd>WASD</kbd> / <kbd>Arrows</kbd>. Hold or toggle trace with <kbd>Space</kbd> / <kbd>Enter</kbd>.
+            </p>
+          </div>
+
+          <div class="manual-card">
+            <h3>2. Balance Twin Chutes</h3>
+            <p>
+              Captured crystal area is routed to either <span class="text-cyan">Chute A (Cyan)</span> or <span class="text-amethyst">Chute B (Amethyst)</span>.
+            </p>
+            <p>
+              Press <kbd>Tab</kbd>, <kbd>Q</kbd>/<kbd>E</kbd>, or click the Chute Selector in the HUD to switch routing. Keep both chutes balanced within the cavern's tolerance!
+            </p>
+          </div>
+
+          <div class="manual-card">
+            <h3>3. Stealth &amp; Resonance</h3>
+            <p>
+              While idle or inside captured territory, your planimeter is <strong>cloaked</strong>. While actively tracing an open boundary, your beam is <strong>exposed</strong>.
+            </p>
+            <p>
+              Avoid <strong>Pulse Geode</strong> shockwaves and <strong>Shard Sentinels</strong> hitting your active trace line—each hit costs 1 Shield (3 per cavern).
+            </p>
+          </div>
+
+          <div class="manual-card">
+            <h3>4. Area &amp; Veins</h3>
+            <p>
+              Larger enclosures earn exponential combo multipliers. Enclosing glowing <strong>Quartz Veins</strong> grants bonus yield. Reach the target area % with balanced chutes before time expires!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN: SETTINGS -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="panel-container glass-panel settings-panel">
+        <div class="panel-header">
+          <div>
+            <div class="badge-tag">SYSTEM CALIBRATION</div>
+            <h2>Settings</h2>
+          </div>
+          <button id="btn-settings-back" class="btn btn-ghost">← Back</button>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Master Sound Effects</div>
+              <div class="setting-desc">Procedural crystal chimes, pulses, and feedback</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-sfx" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">SFX Volume</div>
+              <div class="setting-desc">Adjust audio synthesizer output</div>
+            </div>
+            <input type="range" id="setting-volume" min="0" max="100" value="70" class="range-input" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Screen Shake &amp; Impacts</div>
+              <div class="setting-desc">Camera shake on resonance hits and large captures</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-shake" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">High-Density Particles</div>
+              <div class="setting-desc">Crystal shards and conduit energy streams</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-particles" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Reset Survey Progress</div>
+              <div class="setting-desc">Clear saved stars and high scores</div>
+            </div>
+            <button id="btn-reset-progress" class="btn btn-danger btn-sm">Reset Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN: GAMEPLAY -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-top glass-panel">
+        <div class="hud-group hud-level">
+          <div class="hud-label" id="hud-level-tag">CAVERN 01</div>
+          <div class="hud-value" id="hud-level-name">Quartz Threshold</div>
+        </div>
+
+        <div class="hud-group hud-progress">
+          <div class="hud-progress-head">
+            <span>CAPTURED AREA</span>
+            <span id="hud-area-text">0% / 55%</span>
+          </div>
+          <div class="progress-track">
+            <div id="hud-area-bar" class="progress-fill"></div>
+            <div id="hud-area-target-marker" class="target-marker"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-balance">
+          <div class="hud-progress-head">
+            <span class="text-cyan">CHUTE A: <strong id="hud-chute-a">0</strong></span>
+            <span id="hud-balance-status" class="balance-badge balanced">BALANCED</span>
+            <span class="text-amethyst">CHUTE B: <strong id="hud-chute-b">0</strong></span>
+          </div>
+          <div class="balance-track">
+            <div class="balance-safe-zone" id="hud-balance-safe"></div>
+            <div class="balance-needle" id="hud-balance-needle"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-stats">
+          <div class="stat-pill">
+            <span class="stat-k">SCORE</span>
+            <span class="stat-v" id="hud-score">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-k">TIME</span>
+            <span class="stat-v" id="hud-timer">02:00</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-k">SHIELDS</span>
+            <span class="stat-v shields" id="hud-shields">◆◆◆</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-chute-toggle" class="btn-chute cyan" title="Switch Output Chute (Tab)">
+            <span class="chute-dot"></span>
+            <span id="hud-active-chute">CHUTE A</span>
+          </button>
+          <button id="btn-pause" class="btn btn-icon-only" title="Pause (P or Esc)">❚❚</button>
+        </div>
+      </header>
+
+      <!-- Canvas Stage -->
+      <main class="canvas-stage">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Floating Live Planimeter Readout -->
+        <div id="planimeter-readout" class="planimeter-readout hidden">
+          <div class="readout-title">LIVE PLANIMETER</div>
+          <div class="readout-row"><span>Perimeter:</span><strong id="readout-perim">0</strong></div>
+          <div class="readout-row"><span>Est. Area:</span><strong id="readout-area">0</strong></div>
+          <div class="readout-row"><span>Routing:</span><strong id="readout-chute">CHUTE A</strong></div>
+        </div>
+
+        <!-- Subtle Control Hint Bar -->
+        <div class="hud-bottom-bar">
+          <span id="hud-stealth-state" class="stealth-pill cloaked">● CLOAKED</span>
+          <span class="hint-text">Drag or <kbd>Space</kbd>+<kbd>WASD</kbd> to trace • <kbd>Tab</kbd> switch chute • <kbd>Esc</kbd> cancel/pause</span>
+        </div>
+      </main>
+    </section>
+
+    <!-- OVERLAY: PAUSE -->
+    <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Paused">
+      <div class="modal-card glass-panel">
+        <div class="badge-tag">SURVEY SUSPENDED</div>
+        <h2>Game Paused</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">Resume Survey</button>
+          <button id="btn-restart-pause" class="btn btn-secondary">Restart Cavern</button>
+          <button id="btn-pause-settings" class="btn btn-secondary">Settings</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">Exit to Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY: VICTORY -->
+    <div id="overlay-victory" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+      <div class="modal-card glass-panel victory-card">
+        <div class="badge-tag">CAVERN STABILIZED</div>
+        <h2 id="victory-title">Survey Complete</h2>
+        <div id="victory-stars" class="stars-row">★★★</div>
+        <div class="result-stats">
+          <div class="result-row"><span>Final Score</span><strong id="victory-score">0</strong></div>
+          <div class="result-row"><span>Area Captured</span><strong id="victory-area">0%</strong></div>
+          <div class="result-row"><span>Chute Balance</span><strong id="victory-balance">0%</strong></div>
+          <div class="result-row"><span>Time Remaining</span><strong id="victory-time">00:00</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary">Next Cavern →</button>
+          <button id="btn-replay-victory" class="btn btn-secondary">Replay Cavern</button>
+          <button id="btn-victory-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY: GAME OVER -->
+    <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+      <div class="modal-card glass-panel gameover-card">
+        <div class="badge-tag danger">RESONANCE FAILURE</div>
+        <h2 id="gameover-title">Planimeter Shattered</h2>
+        <p id="gameover-reason" class="gameover-reason">Your integrity shields were depleted by resonant crystal sweeps.</p>
+        <div class="result-stats">
+          <div class="result-row"><span>Score</span><strong id="gameover-score">0</strong></div>
+          <div class="result-row"><span>Area Captured</span><strong id="gameover-area">0%</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary">Retry Cavern</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary">Select Cavern</button>
+          <button id="btn-gameover-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modular Vanilla JS (ordered for local file:// and HTTP compatibility) -->
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/hazards.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
